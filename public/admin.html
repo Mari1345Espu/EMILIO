@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 id="userName">Admin</h2>
+                <p class="user-role">Administrador</p>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-seccion="inicio">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-seccion="contenidos">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
+                            </svg>
+                            Gestionar Contenido
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-seccion="usuarios">
+                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            Gestionar Usuarios
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="btn btn-secondary logout-btn" onclick="logout()">
+                Cerrar Sesión
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <h1>Panel de Administración</h1>
+                    <p class="welcome-text">Gestiona usuarios y contenido de la plataforma</p>
+                </div>
+            </div>
+
+            <div id="contenidoDinamico">
+                <!-- El contenido se carga dinámicamente aquí -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para crear/editar contenido -->
+    <div id="modalContenido" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalContenidoTitulo">Nuevo Contenido</h2>
+                <button class="close-modal" onclick="cerrarModal('modalContenido')">&times;</button>
+            </div>
+            <form id="formContenido">
+                <input type="hidden" id="contenidoId">
+                
+                <div class="form-group">
+                    <label for="contenidoTitulo">Título *</label>
+                    <input type="text" id="contenidoTitulo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contenidoDescripcion">Descripción *</label>
+                    <textarea id="contenidoDescripcion" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contenidoTipo">Tipo de Contenido *</label>
+                    <select id="contenidoTipo" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="video">Video</option>
+                        <option value="documento">Documento</option>
+                        <option value="texto">Texto</option>
+                        <option value="guia">Guía</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contenidoAudiencia">Audiencia *</label>
+                    <select id="contenidoAudiencia" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="profesor">Profesores</option>
+                        <option value="estudiante">Estudiantes</option>
+                        <option value="ambos">Ambos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contenidoCategoria">Categoría *</label>
+                    <select id="contenidoCategoria" required>
+                        <option value="">Seleccionar...</option>
+                        <optgroup label="Profesores">
+                            <option value="neurodivergencias">Neurodivergencias</option>
+                            <option value="alertas">Señales de Alerta</option>
+                            <option value="trastornos">Trastornos de Aprendizaje</option>
+                            <option value="etica">Tratamiento Ético</option>
+                            <option value="estres">Manejo del Estrés</option>
+                            <option value="emociones">Educación Emocional</option>
+                            <option value="disciplina">Disciplina Positiva</option>
+                        </optgroup>
+                        <optgroup label="Estudiantes">
+                            <option value="derechos">Derechos</option>
+                            <option value="deberes">Deberes</option>
+                            <option value="conducto">Conducto Regular</option>
+                            <option value="tips">Tips de Convivencia</option>
+                            <option value="normas">Manual Escolar</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group" id="campoUrl">
+                    <label for="contenidoUrl">URL del Video (YouTube)</label>
+                    <input type="url" id="contenidoUrl" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+
+                <div class="form-group" id="campoTexto">
+                    <label for="contenidoTexto">Contenido de Texto</label>
+                    <textarea id="contenidoTexto" rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contenidoImagenUrl">🖼️ URL de la Imagen (opcional)</label>
+                    <input type="url" id="contenidoImagenUrl" placeholder="https://ejemplo.com/imagen.jpg">
+                    <small style="color: var(--gris-texto); display: block; margin-top: 5px;">
+                        💡 Agrega una imagen para hacer el contenido más visual y didáctico
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="contenidoOrden">Orden de Visualización</label>
+                    <input type="number" id="contenidoOrden" value="0" min="0">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalContenido')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para crear/editar usuario -->
+    <div id="modalUsuario" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalUsuarioTitulo">Nuevo Usuario</h2>
+                <button class="close-modal" onclick="cerrarModal('modalUsuario')">&times;</button>
+            </div>
+            <form id="formUsuario">
+                <input type="hidden" id="usuarioId">
+                
+                <div class="form-group">
+                    <label for="usuarioNombre">Nombre Completo *</label>
+                    <input type="text" id="usuarioNombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="usuarioUsuario">Usuario *</label>
+                    <input type="text" id="usuarioUsuario" required>
+                </div>
+
+                <div class="form-group" id="campoPassword">
+                    <label for="usuarioPassword">Contraseña *</label>
+                    <input type="password" id="usuarioPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="usuarioRol">Rol *</label>
+                    <select id="usuarioRol" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="profesor">Profesor/Directivo</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="administrador">Administrador</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalUsuario')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
